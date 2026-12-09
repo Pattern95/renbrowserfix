@@ -1,4 +1,7 @@
 # Runtime logs and machine-local caches
+__pycache__/
+*.pyc
+lists/custom_domains.txt
 chrome_extension/native_host/native_host.log
 chrome_extension/native_host/native_host.old.exe
 chrome_extension/native_host/native_host.new.exe
@@ -6,7 +9,6 @@ chrome_extension/native_host/best_ext_strategy.json
 chrome_extension/native_host/best_tg_tunnel.json
 chrome_extension/native_host/isp_cache.json
 tg_tunnel/usque/config.json
-scripts/__pycache__/
 zapret/
 *.tmp
 *.bak
