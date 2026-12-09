@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Ren BrowserFix",
+  "version": "1.5.0",
+  "description": "Ren BrowserFix — изолированный обход блокировок YouTube, Discord, Telegram и пользовательских сайтов с автоопределением провайдера.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7i6eCAGf5XDU/64XWhZYNrSXKsPhQLzi9pR+Cn2F1bh9n1hwrQUaY77yc+/PvVfJ2ClASDy55R67FA8gNJF72/7kgg0bjjK3Bg/LJLZXABSt7aU3bKIzPG2LxtYSymgqOKAw1nBT1P2gK1mRHpsyoQu9ka+NN3JvFMF7qDtTCOexkoqKaUigWojr+0j5qOY8NKRuT/dd03kRTo50InJpfPk710kZf4bV4l93fVAlvtvurwqLcSH4O8PVV7u44b1upuTeiJzfWqxL2iA548v8R1SfhlHgEb+S8WYZTENZYoemw8SSWkxZ8NuWwieUbqA0PwsRtbuWFDUkg9NZZr7hMwIDAQAB",
+  "permissions": [
+    "proxy",
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Ren BrowserFix",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

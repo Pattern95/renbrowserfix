@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Ren BrowserFix</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <img src="icons/icon48.png" alt="Fix" class="logo" />
+      <div class="title-wrap">
+        <h1>Ren BrowserFix</h1>
+        <div class="subtitle-row">
+          <img id="ispFavicon" class="isp-icon hidden" alt="" />
+          <span id="subtitleText" class="subtitle">Изолированный обход</span>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Настройки подключений и адресов" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <span id="statusPill" class="pill pill-off">Выключен</span>
+      <div class="lang-wrap">
+        <button id="langBtn" class="icon-btn" title="Язык / Language" aria-label="Language">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+        <div id="langMenu" class="lang-menu hidden">
+          <button type="button" class="lang-opt" data-lang="ru"><span>Русский</span><span class="lang-code">RU</span></button>
+          <button type="button" class="lang-opt" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div id="busyBox" class="busy hidden">
+      <span class="spinner"></span>
+      <span id="busyText">Подбор стратегии...</span>
+    </div>
+
+    <div id="errorBox" class="error hidden"></div>
+    <div id="updateBanner" class="update-banner hidden"></div>
+
+    <!-- MAIN VIEW -->
+    <main id="mainView" class="view">
+      <button id="toggleBtn" class="btn-primary">Включить обход</button>
+
+      <section class="info-box">
+        <div class="info-row">
+          <span class="muted" data-i18n="rowYtDc">YouTube / Discord:</span>
+          <span id="strategyText" class="val">—</span>
+        </div>
+        <div class="info-row">
+          <span class="muted" data-i18n="rowTg">Telegram:</span>
+          <span id="tgTunnelText" class="val">—</span>
+        </div>
+        <div class="info-row">
+          <span class="muted" data-i18n="rowCustom">Свои адреса:</span>
+          <span id="customSummaryText" class="val">Нет (настроить в ⚙)</span>
+        </div>
+        <div class="info-row">
+          <span class="muted" data-i18n="rowOther">Остальные сайты:</span>
+          <span class="val" data-i18n="rowOtherVal">Напрямую (не затрагиваются)</span>
+        </div>
+      </section>
+
+      <div class="actions-row">
+        <button id="retuneBtn" class="btn-secondary" data-i18n="retuneBtn">Переподбрать стратегию</button>
+        <button id="checkBtn" class="btn-secondary" data-i18n="checkBtn" disabled>Проверить узлы</button>
+      </div>
+
+      <section id="probesSection" class="probes hidden">
+        <div id="probesTitle" class="probes-title" data-i18n="probesTitle">Проверка узлов</div>
+        <ul id="probesList" class="probes-list"></ul>
+      </section>
+
+      <section id="customProbesSection" class="probes hidden">
+        <div class="probes-title" data-i18n="customProbesTitle">Дополнительные адреса</div>
+        <ul id="customProbesList" class="probes-list"></ul>
+      </section>
+    </main>
+
+    <!-- SETTINGS VIEW -->
+    <section id="settingsView" class="view hidden">
+      <div class="settings-top">
+        <span class="settings-title" data-i18n="settingsTitle">Настройки подключений и адресов</span>
+        <button id="backBtn" class="btn-secondary btn-small" data-i18n="backBtn">← Назад</button>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="dnsModeSelect" data-i18n="dnsLabel">DNS для обхода</label>
+          <select id="dnsModeSelect">
+            <option value="auto" data-i18n="dnsAuto">Авто (8.8.8.8 → 1.1.1.1)</option>
+            <option value="8.8.8.8" data-i18n="dnsGoogle">Google DNS (8.8.8.8)</option>
+            <option value="1.1.1.1" data-i18n="dnsCf">Cloudflare (1.1.1.1)</option>
+            <option value="9.9.9.9" data-i18n="dnsQuad9">Quad9 (9.9.9.9)</option>
+            <option value="system" data-i18n="dnsSys">Системный DNS Windows</option>
+          </select>
+        </div>
+
+        <label class="check-row">
+          <input id="enableTgCheck" type="checkbox" checked />
+          <span data-i18n="enableTgLabel">Поднимать SOCKS5/WARP прокси для Telegram</span>
+        </label>
+        <div class="hint" data-i18n="enableTgHint">Если снять галочку, встроенный WARP (usque) не запускается, проверка Telegram отключается, а домены Telegram идут напрямую.</div>
+
+        <div class="field">
+          <label for="tgModeSelect" data-i18n="tgModeLabel">Режим подключения Telegram</label>
+          <select id="tgModeSelect">
+            <option value="auto" data-i18n="tgModeAuto">Авто (мин. пинг: WARP / Nova 1370)</option>
+            <option value="usque_h3" data-i18n="tgModeH3">Встроенный WARP HTTP/3</option>
+            <option value="usque_h2" data-i18n="tgModeH2">Встроенный WARP HTTP/2</option>
+            <option value="nova_1370" data-i18n="tgModeNova">Nova SOCKS5 (127.0.0.1:1370)</option>
+            <option value="custom" data-i18n="tgModeCustom">Свой SOCKS5 ниже</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tgProxyInput" data-i18n="tgProxyLabel">Свой SOCKS5 (host:port, опционально)</label>
+          <input id="tgProxyInput" type="text" placeholder="Авто (оставьте пустым)" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="customRouteSelect" data-i18n="customRouteLabel">Доп. адреса — как пускать через прокси</label>
+          <select id="customRouteSelect">
+            <option value="auto" data-i18n="customRouteAuto">Авто (ByeDPI → если недоступен, WARP/SOCKS5)</option>
+            <option value="byedpi" data-i18n="customRouteByedpi">Только локальный ByeDPI (от DPI)</option>
+            <option value="tunnel" data-i18n="customRouteTunnel">Только туннель WARP / SOCKS5 (от IP-блока)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="customDomainInput" data-i18n="customAddLabel">Добавить адрес, если сайт недоступен</label>
+          <div class="add-row">
+            <input id="customDomainInput" type="text" placeholder="напр. rutracker.org или x.com" />
+            <button id="addDomainBtn" class="btn-secondary btn-small" title="Добавить в список">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customDomainsText" data-i18n="customListLabel">Список своих доменов (по одному в строке)</label>
+          <textarea id="customDomainsText" rows="4" placeholder="rutracker.org&#10;x.com&#10;instagram.com"></textarea>
+          <div class="hint" data-i18n="customListHint">Эти адреса пойдут через прокси расширения (остальной интернет — напрямую).</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="update-head">
+          <span class="settings-title" data-i18n="githubTitle">Обновления с GitHub</span>
+          <span id="versionBadge" class="ver-badge">v1.5.0</span>
+        </div>
+
+        <div class="field">
+          <label for="githubRepoInput" data-i18n="githubRepoLabel">Репозиторий (owner/repo или URL)</label>
+          <input id="githubRepoInput" type="text" placeholder="username/Ren-BrowserFix" />
+        </div>
+
+        <label class="check-row">
+          <input id="autoUpdateCheck" type="checkbox" checked />
+          <span data-i18n="autoUpdateLabel">Автопроверка обновлений с GitHub</span>
+        </label>
+
+        <div id="updateStatusText" class="hint"></div>
+
+        <div class="actions-row">
+          <button id="checkUpdateBtn" class="btn-secondary" data-i18n="checkUpdateBtn">Проверить</button>
+          <button id="applyUpdateBtn" class="btn-secondary" data-i18n="applyUpdateBtn">Обновить с GitHub</button>
+        </div>
+      </div>
+
+      <div id="settingsSavedNote" class="saved-note hidden" data-i18n="savedNote">Настройки сохранены и применены!</div>
+
+      <div class="actions-row">
+        <button id="saveSettingsBtn" class="btn-primary btn-save" data-i18n="saveBtn">Сохранить и применить</button>
+        <button id="resetCustomBtn" class="btn-secondary" data-i18n="clearBtn">Очистить адреса</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Disable QUIC (HTTP/3) in Google Chrome and Microsoft Edge so YouTube uses TCP/HTTPS (required if UDP/443 DPI blocks QUIC)
+[HKEY_CURRENT_USER\Software\Policies\Google\Chrome]
+"QuicAllowed"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge]
+"QuicAllowed"=dword:00000000
